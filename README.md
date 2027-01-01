@@ -9,13 +9,13 @@ Widgets on your Windows 11 desktop, a Mac-style island at the top of your screen
 - **Dock:** your pinned and open apps. Optional, and it can hide the Windows taskbar.
 - **Looks:** six wallpapers, or colours taken from your own wallpaper. That includes Wallpaper Engine and Lively. The Windows taskbar can match.
 
-## Start it
+## Install it
 
-1. Build it (below), or use a ready-made folder.
-2. Keep `Windowsill.exe`, `WebView2Loader.dll`, `icon.png` and the `ui` folder together.
-3. Open `Windowsill.exe`. Its icon appears next to the clock.
+1. Download the zip from the [latest release](https://github.com/Hugloo15/Windowsill/releases/latest).
+2. Unzip it somewhere permanent, such as Documents, and keep everything in the folder together.
+3. Open `Windowsill.exe`. Its icon appears next to the clock; click it for the settings.
 
-The app isn't signed, so Windows may warn you the first time. It needs Microsoft's WebView2, which is part of Windows 11.
+The app isn't signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**. It's made for Windows 11 (64-bit) and uses Microsoft's WebView2, which is part of Windows 11.
 
 **Updating:** put the new `Windowsill.exe` in a folder called `update` next to the current one, then quit and reopen Windowsill.
 
