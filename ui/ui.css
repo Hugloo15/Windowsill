@@ -1,0 +1,36 @@
+@font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:300 900}
+@font-face{font-family:Figtree;src:url(figtree-ext.woff2);font-weight:300 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-wght-normal.woff2);font-weight:200 1000}
+@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-ext-wght-normal.woff2);font-weight:200 1000;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'Outfit';src:url(fonts/outfit-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:'Outfit';src:url(fonts/outfit-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-ext-wght-normal.woff2);font-weight:300 700;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2);font-weight:100 800;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:transparent;font-family:var(--font,Figtree),Figtree,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-font-smoothing:antialiased;cursor:default}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;outline:none}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{display:block;width:1em;height:1em}
+.glass{background-image:linear-gradient(165deg,rgba(var(--tint2),calc(var(--glass)*.82)),rgba(var(--tint),calc(var(--glass)*1.18))),var(--wall,none);background-color:rgba(var(--tint),.9);border:1px solid rgba(255,255,255,var(--edge));box-shadow:0 .6em 1.8em rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,var(--edge))}
+.menu{position:absolute;min-width:12em;padding:.35em;border-radius:1em;font-size:14px;z-index:50}
+.menu button{display:flex;align-items:center;gap:.7em;width:100%;text-align:left;padding:.5em .75em;border-radius:.7em;font-weight:500}
+.menu button:hover{background:rgba(var(--lift),.14)}
+.menu svg{opacity:.75}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input::placeholder{color:inherit;opacity:.6}
+input,textarea{color-scheme:var(--scheme,dark)}
+/* Liquid glass: really see-through, so whatever moves behind it keeps moving. The rim bends and brightens the wallpaper, like the edge of a thick lens */
+.liquid .glass{isolation:isolate;border-color:transparent;background-image:linear-gradient(160deg,rgba(255,255,255,calc(.05 + .05*var(--clear))),rgba(255,255,255,.01) 45%,rgba(0,0,0,.05)),linear-gradient(rgba(var(--tint),var(--tintA)),rgba(var(--tint),var(--tintA)));background-color:transparent;background-clip:padding-box;box-shadow:0 .5em 1.7em rgba(0,0,0,.24),0 .1em .3em rgba(0,0,0,.14),inset 0 .5em .8em -.6em rgba(255,255,255,.42),inset 0 -.6em 1em -.75em rgba(255,255,255,.38),inset 0 0 1.4em rgba(255,255,255,.07);text-shadow:0 0 .55em rgba(var(--halo),calc(.75*var(--clear))),0 1px 2px rgba(var(--halo),calc(.7*var(--clear)))}
+.liquid .glass::before,.liquid .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.liquid .glass::before{z-index:-1;background:var(--wall,none);background-size:var(--bs);background-position:calc(var(--bx) - 1.3em) calc(var(--by) - 1.3em);filter:saturate(1.45) brightness(1.16);-webkit-mask-box-image:var(--lens) 108 / 1.9em stretch}
+.liquid .glass::after{padding:1.4px;background:conic-gradient(from -52deg,rgba(255,255,255,.95),rgba(255,255,255,.28) 14%,rgba(255,255,255,.1) 34%,rgba(255,255,255,.62) 48%,rgba(255,255,255,.85) 53%,rgba(255,255,255,.2) 66%,rgba(255,255,255,.1) 84%,rgba(255,255,255,.95));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.liquid .glass svg:not(.m):not(.g){filter:drop-shadow(0 1px 2px rgba(var(--halo),calc(.4*var(--clear))))}
+.liquid .menu{--lens:none;--tintA:.5}.liquid .menu::before{-webkit-mask-box-image:none}.liquid .w.bare{background:none;box-shadow:none}.liquid .w.bare::before,.liquid .w.bare::after{display:none}
+.liquid .w.moving{scale:1.045;box-shadow:0 1.6em 3.2em rgba(0,0,0,.34),inset 0 .7em 1em -.6em rgba(255,255,255,.75),inset 0 -.8em 1.2em -.75em rgba(255,255,255,.65)}
